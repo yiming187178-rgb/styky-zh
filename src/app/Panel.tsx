@@ -371,6 +371,21 @@ export default function Panel() {
           <CompletedSection items={done} />
         </LayoutGroup>
       </main>
+      <footer className="panel-footer">
+        <button
+          type="button"
+          className="footer-add"
+          onClick={() => useStore.getState().openDraft()}
+        >
+          <Plus size={13} strokeWidth={2.2} />
+          <span>新建提醒</span>
+        </button>
+        <span className="footer-keys" aria-hidden>
+          {hotkey.map((k, i) => (
+            <kbd key={i}>{k}</kbd>
+          ))}
+        </span>
+      </footer>
       <SnoozeMenu />
       <Toast />
     </div>

@@ -14,42 +14,80 @@ pub const MAIN: &str = "main";
 pub fn apply_material(window: &WebviewWindow) -> &'static str {
     #[cfg(windows)]
     {
-        apply_dwm_rounded_corners(window);
         use window_vibrancy::{apply_acrylic, apply_mica};
         let pref = std::env::var("STYKY_MATERIAL").unwrap_or_default();
         if pref == "none" {
+            apply_dwm_chrome(window, true);
             return "none";
         }
-        if pref != "mica" && apply_acrylic(window, Some((24, 24, 26, 0))).is_ok() {
+        // Use a minimal non-zero alpha (1) with a dark neutral base so Windows
+        // Acrylic keeps real background blur active without injecting a bright
+        // milky fallback veil; CSS handles the exact smoked/crystal tint.
+        if pref != "mica" && apply_acrylic(window, Some((10, 12, 16, 1))).is_ok() {
+            apply_dwm_chrome(window, true);
             return "acrylic";
         }
         if apply_mica(window, None).is_ok() {
+            apply_dwm_chrome(window, true);
             return "mica";
         }
+        apply_dwm_chrome(window, true);
     }
     let _ = window;
     "none"
 }
 
-/// Enable native Windows 11 rounded corners so the DWM Acrylic blur mask and
-/// drop shadow match the frosted-glass window silhouette without corner bleed.
-#[cfg(windows)]
-fn apply_dwm_rounded_corners(window: &WebviewWindow) {
-    use windows::Win32::Foundation::HWND;
-    use windows::Win32::Graphics::Dwm::{
-        DWM_WINDOW_CORNER_PREFERENCE, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND,
-        DwmSetWindowAttribute,
-    };
-    let Ok(hwnd) = window.hwnd() else { return };
-    let corner: DWM_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND;
-    // SAFETY: valid HWND and properly aligned DWM_WINDOW_CORNER_PREFERENCE value.
-    unsafe {
-        let _ = DwmSetWindowAttribute(
-            HWND(hwnd.0),
-            DWMWA_WINDOW_CORNER_PREFERENCE,
-            &corner as *const _ as *const _,
-            std::mem::size_of::<DWM_WINDOW_CORNER_PREFERENCE>() as u32,
-        );
+/// Sync native Windows 11 DWM rounded corners, immersive dark mode (so Acrylic
+/// renders dark smoked glass instead of a light milky veil in dark mode), and
+/// borderless glass edge onto a window.
+pub fn apply_dwm_chrome(window: &WebviewWindow, dark: bool) {
+    #[cfg(windows)]
+    {
+        use windows::Win32::Foundation::HWND;
+        use windows::Win32::Graphics::Dwm::{
+            DWM_WINDOW_CORNER_PREFERENCE, DWMWA_BORDER_COLOR, DWMWA_USE_IMMERSIVE_DARK_MODE,
+            DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute,
+        };
+        use windows::core::BOOL;
+        const COLOR_NONE: u32 = 0xFFFFFFFE;
+        let Ok(hwnd) = window.hwnd() else { return };
+        let hwnd = HWND(hwnd.0);
+        let corner: DWM_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND;
+        let dark_mode = BOOL::from(dark);
+        // SAFETY: valid HWND and properly aligned Win32 DWM attribute values.
+        unsafe {
+            let _ = DwmSetWindowAttribute(
+                hwnd,
+                DWMWA_WINDOW_CORNER_PREFERENCE,
+                &corner as *const _ as *const _,
+                std::mem::size_of::<DWM_WINDOW_CORNER_PREFERENCE>() as u32,
+            );
+            let _ = DwmSetWindowAttribute(
+                hwnd,
+                DWMWA_USE_IMMERSIVE_DARK_MODE,
+                &dark_mode as *const _ as *const _,
+                std::mem::size_of::<BOOL>() as u32,
+            );
+            let _ = DwmSetWindowAttribute(
+                hwnd,
+                DWMWA_BORDER_COLOR,
+                &COLOR_NONE as *const _ as *const _,
+                std::mem::size_of::<u32>() as u32,
+            );
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (window, dark);
+    }
+}
+
+/// Update DWM dark/light chrome for all glass windows (main panel + quick-add).
+pub fn sync_theme(app: &AppHandle, dark: bool) {
+    for label in [MAIN, crate::quickadd::LABEL] {
+        if let Some(w) = app.get_webview_window(label) {
+            apply_dwm_chrome(&w, dark);
+        }
     }
 }
 

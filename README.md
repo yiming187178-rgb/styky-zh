@@ -30,3 +30,5 @@
 ## 开源协议
 
 基于 smallhingelabs/styky，遵循 MIT 开源协议。
+
+- No telemetry. Styky only goes online to check for updates and to activate or remove a Pro key when you click the button.

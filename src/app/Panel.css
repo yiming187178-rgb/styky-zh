@@ -5,8 +5,10 @@
   flex-direction: column;
   background-color: var(--panel-tint);
   background-image: var(--glass-bloom), var(--glass-sheen);
+  border-radius: var(--r-panel);
   box-shadow: var(--glass-rim);
-  padding: 16px 14px 12px;
+  padding: 18px 14px 12px;
+  overflow: hidden;
   isolation: isolate;
 }
 
@@ -35,7 +37,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--s3);
-  padding: 2px 2px 14px 4px;
+  padding: 2px 2px 15px 4px;
 }
 
 /* Whisper-quiet fading hairline instead of a rigid full-width divider */
@@ -60,7 +62,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .date-stamp {
@@ -68,30 +70,30 @@
   font-size: 11px;
   line-height: 14px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--label-2);
 }
 
 .brand-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .titles h1 {
   margin: 0;
-  font-size: 17px;
-  line-height: 22px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 19px;
+  line-height: 23px;
+  font-weight: 640;
+  letter-spacing: -0.035em;
 }
 
 .status-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 20px;
-  padding: 0 8px;
+  height: 21px;
+  padding: 0 9px;
   border-radius: 999px;
   background: var(--glass-pill);
   box-shadow: var(--glass-pill-rim);
@@ -102,8 +104,8 @@
 }
 
 .status-dot {
-  width: 5px;
-  height: 5px;
+  width: 5.5px;
+  height: 5.5px;
   border-radius: 50%;
   background: var(--label-3);
   flex: none;
@@ -111,12 +113,12 @@
 
 .status-pill.active .status-dot {
   background: var(--accent);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
 .status-pill.due .status-dot {
   background: var(--orange);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--orange) 55%, transparent);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--orange) 65%, transparent);
 }
 
 .titles * {
@@ -131,8 +133,8 @@
 }
 
 .icon-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   border-radius: 10px;
@@ -152,7 +154,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .icon-btn:not(:disabled):hover {
-    background: var(--glass-card);
+    background: var(--glass-card-hover);
     box-shadow: var(--glass-card-rim);
     color: var(--label);
   }
@@ -237,7 +239,7 @@
 
 .group-divider {
   height: 1px;
-  margin: 10px 10px;
+  margin: 12px 10px;
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -265,8 +267,8 @@
 }
 
 .empty-icon {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   display: grid;
   place-items: center;
   margin-bottom: 14px;
@@ -275,7 +277,7 @@
   background: var(--glass-pill);
   box-shadow:
     var(--glass-card-elevated-rim),
-    0 0 24px color-mix(in srgb, var(--accent) 16%, transparent);
+    0 0 24px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .empty-title {
@@ -293,8 +295,73 @@
   line-height: 18px;
 }
 
+/* ---------- architectural bottom footer ---------- */
+.panel-footer {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px 2px;
+  margin-top: 6px;
+}
+
+.panel-footer::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--hairline) 14%,
+    var(--hairline) 86%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.footer-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--label-2);
+  background: var(--glass-pill);
+  box-shadow: var(--glass-pill-rim);
+  transition:
+    background-color var(--dur-press) var(--ease-out),
+    color var(--dur-press) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-add:hover {
+    background: var(--glass-card-hover);
+    color: var(--label);
+  }
+}
+
+.footer-add:active {
+  transform: scale(0.96);
+}
+
+.footer-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--label-3);
+  font-size: 11px;
+}
+
 kbd {
-  font: 500 11px/16px var(--font);
+  font: 500 10.5px/15px var(--font);
   display: inline-block;
   padding: 1px 6px;
   border-radius: 6px;

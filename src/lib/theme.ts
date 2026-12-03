@@ -31,6 +31,10 @@ async function refresh() {
     ]);
     applyThemeMode(s.theme);
     applyProTheme(s, status.pro);
+    const dark =
+      s.theme === "dark" ||
+      (s.theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    void invoke("set_window_theme", { dark }).catch(() => {});
     // Clearing an accent override must bring the Windows accent back.
     if (!hasAccentOverride() && windowsAccent) document.documentElement.style.setProperty("--accent", windowsAccent);
     refreshAttempts = 0;
