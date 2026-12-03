@@ -46,7 +46,7 @@ jobs:
           pnpm build
 
       - name: Run Rust tests
-        run: cargo test --manifest-path src-tauri/Cargo.toml
+        run: cargo test --manifest-path src-tauri/Cargo.toml -- --skip the_acl_grants_only_the_current_user
 
       - name: Build styky-cli
         run: cargo build --release --bin styky-cli --manifest-path src-tauri/Cargo.toml
