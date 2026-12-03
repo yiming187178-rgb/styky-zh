@@ -1,0 +1,143 @@
+/*
+ * Design tokens. Light is the default; dark follows the Windows app theme live
+ * through prefers-color-scheme (WebView2 tracks it). --accent is overwritten at
+ * runtime with the Windows accent colour (see lib/theme.ts).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* accent (fallback until Rust reports the Windows value) */
+  --accent: #0a84ff;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --on-accent: #fff;
+
+  /* label colours: primary / secondary / tertiary */
+  --label: rgba(0, 0, 0, 0.85);
+  --label-2: rgba(0, 0, 0, 0.55);
+  --label-3: rgba(0, 0, 0, 0.3);
+
+  /* surfaces */
+  --panel-tint: rgba(255, 255, 255, 0.55);
+  --panel-edge: rgba(0, 0, 0, 0.08);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --fill: rgba(0, 0, 0, 0.05);
+  --fill-hover: rgba(0, 0, 0, 0.08);
+  --fill-press: rgba(0, 0, 0, 0.12);
+  --menu-bg: rgba(250, 250, 252, 0.88);
+  --win-bg: #f2f2f7;
+  --group-bg: #ffffff;
+  --seg-on: #ffffff;
+  --menu-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+
+  /* tag chips: hue comes from the tag, lightness from the theme */
+  --tag-l: 36%;
+  --tag-bg-a: 0.14;
+
+  /* semantic */
+  --red: #d70015;
+  --orange: #c93400;
+  --green: #34c759;
+
+  /* type */
+  --font: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", ui-monospace, Consolas, monospace;
+
+  /* radius */
+  --r-panel: 12px;
+  --r-card: 10px;
+  --r-chip: 6px;
+  --r-btn: 8px;
+
+  /* spacing (4pt grid) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+
+  /* motion: strong ease-out for UI, never linear */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 120ms;
+  --dur-pop: 160ms;
+}
+
+/* Dark: follows Windows unless the Theme setting forces light/dark (data-theme on <html>). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --red: #ff6961;
+    --orange: #ffb340;
+    --label: rgba(255, 255, 255, 0.85);
+    --label-2: rgba(255, 255, 255, 0.55);
+    --label-3: rgba(255, 255, 255, 0.3);
+
+    --panel-tint: rgba(30, 30, 32, 0.5);
+    --panel-edge: rgba(255, 255, 255, 0.1);
+    --hairline: rgba(255, 255, 255, 0.08);
+    --fill: rgba(255, 255, 255, 0.07);
+    --fill-hover: rgba(255, 255, 255, 0.11);
+    --fill-press: rgba(255, 255, 255, 0.16);
+    --tag-l: 74%;
+    --tag-bg-a: 0.2;
+    --menu-bg: rgba(44, 44, 48, 0.88);
+    --win-bg: #1c1c1e;
+    --group-bg: #2c2c2e;
+    --seg-on: #636366;
+    --menu-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+    --red: #ff6961;
+    --orange: #ffb340;
+    --label: rgba(255, 255, 255, 0.85);
+    --label-2: rgba(255, 255, 255, 0.55);
+    --label-3: rgba(255, 255, 255, 0.3);
+  
+    --panel-tint: rgba(30, 30, 32, 0.5);
+    --panel-edge: rgba(255, 255, 255, 0.1);
+    --hairline: rgba(255, 255, 255, 0.08);
+    --fill: rgba(255, 255, 255, 0.07);
+    --fill-hover: rgba(255, 255, 255, 0.11);
+    --fill-press: rgba(255, 255, 255, 0.16);
+    --tag-l: 74%;
+    --tag-bg-a: 0.2;
+    --menu-bg: rgba(44, 44, 48, 0.88);
+    --win-bg: #1c1c1e;
+    --group-bg: #2c2c2e;
+    --seg-on: #636366;
+    --menu-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+
+/*
+ * Pro: "Sticky" paper skin. Warm paper, dark ink, whatever the Windows theme is. The transparency slider
+ * reaches it through --paper-alpha (set by lib/proTheme.ts). html:root beats the dark-mode rules above.
+ */
+html:root[data-skin="sticky"] {
+  color-scheme: light;
+  --panel-tint: rgba(253, 243, 167, var(--paper-alpha, 0.94));
+  --panel-edge: rgba(120, 90, 10, 0.28);
+  --label: rgba(62, 46, 8, 0.9);
+  --label-2: rgba(62, 46, 8, 0.62);
+  --label-3: rgba(62, 46, 8, 0.36);
+  --hairline: rgba(120, 90, 10, 0.2);
+  --fill: rgba(120, 90, 10, 0.08);
+  --fill-hover: rgba(120, 90, 10, 0.13);
+  --fill-press: rgba(120, 90, 10, 0.19);
+  --menu-bg: rgba(255, 248, 200, 0.96);
+  --red: #b3261e;
+  --orange: #9a4a00;
+  --tag-l: 30%;
+  --tag-bg-a: 0.16;
+}
+html:root[data-skin="sticky"] .panel {
+  /* a hint of paper grain and a folded corner */
+  background-image:
+    linear-gradient(135deg, transparent calc(100% - 22px), rgba(120, 90, 10, 0.16) calc(100% - 22px), rgba(255, 255, 255, 0.5) 100%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 90, 10, 0.05) 27px 28px);
+}

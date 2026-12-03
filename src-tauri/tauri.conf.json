@@ -1,0 +1,98 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Styky",
+  "version": "0.2.1",
+  "identifier": "com.styky.app",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Styky",
+        "width": 360,
+        "height": 560,
+        "minWidth": 300,
+        "minHeight": 320,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "skipTaskbar": true,
+        "resizable": true,
+        "maximizable": false,
+        "minimizable": false,
+        "visible": false
+      },
+      {
+        "label": "quickadd",
+        "title": "Styky 快速添加",
+        "width": 560,
+        "height": 64,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "alwaysOnTop": true,
+        "visible": false,
+        "focus": true
+      },
+      {
+        "label": "settings",
+        "title": "Styky 设置",
+        "width": 480,
+        "height": 660,
+        "minWidth": 420,
+        "minHeight": 420,
+        "center": true,
+        "decorations": true,
+        "transparent": false,
+        "resizable": true,
+        "maximizable": false,
+        "minimizable": false,
+        "skipTaskbar": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
+    "publisher": "Small Hinge Labs",
+    "copyright": "© 2026 Small Hinge Labs. MIT License.",
+    "shortDescription": "常驻桌面的轻量待办提醒",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlENTRCNDJGNjY3MzE0MkEKUldRcUZITm1MN1JVblZCNTZvUVJRNnByUEtsRXprUi9OYkY3SHFJR2VaWlRaWVdtckFqMUlOL1MK",
+      "endpoints": [
+        "https://github.com/smallhingelabs/styky/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}
