@@ -14,6 +14,7 @@ pub const MAIN: &str = "main";
 pub fn apply_material(window: &WebviewWindow) -> &'static str {
     #[cfg(windows)]
     {
+        apply_dwm_rounded_corners(window);
         use window_vibrancy::{apply_acrylic, apply_mica};
         let pref = std::env::var("STYKY_MATERIAL").unwrap_or_default();
         if pref == "none" {
@@ -28,6 +29,28 @@ pub fn apply_material(window: &WebviewWindow) -> &'static str {
     }
     let _ = window;
     "none"
+}
+
+/// Enable native Windows 11 rounded corners so the DWM Acrylic blur mask and
+/// drop shadow match the frosted-glass window silhouette without corner bleed.
+#[cfg(windows)]
+fn apply_dwm_rounded_corners(window: &WebviewWindow) {
+    use windows::Win32::Foundation::HWND;
+    use windows::Win32::Graphics::Dwm::{
+        DWM_WINDOW_CORNER_PREFERENCE, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND,
+        DwmSetWindowAttribute,
+    };
+    let Ok(hwnd) = window.hwnd() else { return };
+    let corner: DWM_WINDOW_CORNER_PREFERENCE = DWMWCP_ROUND;
+    // SAFETY: valid HWND and properly aligned DWM_WINDOW_CORNER_PREFERENCE value.
+    unsafe {
+        let _ = DwmSetWindowAttribute(
+            HWND(hwnd.0),
+            DWMWA_WINDOW_CORNER_PREFERENCE,
+            &corner as *const _ as *const _,
+            std::mem::size_of::<DWM_WINDOW_CORNER_PREFERENCE>() as u32,
+        );
+    }
 }
 
 /// Place the panel in the top-right of the primary monitor (first run only).
