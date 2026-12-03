@@ -30,6 +30,15 @@ claude mcp add styky -- styky mcp             # free: all seven tools
 
 ---
 
+## 本仓库定制内容
+
+在官方开源原版基础上，本仓库做了如下改动：
+
+1. **全界面简体中文汉化**：主面板、快速添加栏、编辑器、自定义循环构造器、设置页、系统托盘菜单、Windows 原生通知弹窗及安装向导均已汉化，并优化了中文字体栈（微软雅黑 / 苹方）。
+2. **默认解锁全部 Pro 功能**：自编译版本自动启用高级循环规则、提前预警、持续提醒（Nagging）及自定义皮肤/透明度/密度/字号/强调色，无需联网激活密钥。
+
+---
+
 ## Why Styky?
 
 Task managers are great for projects, but the most dangerous tasks are the small, single ones that live only in your head
