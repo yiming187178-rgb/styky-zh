@@ -292,19 +292,30 @@ export default function Panel() {
   }, [navIds]);
 
   const showEmpty = loaded && open.length === 0 && !draft;
-  const headline =
-    dueToday > 0 ? `今日到期 ${dueToday} 项` : open.length > 0 ? `待处理 ${open.length} 项` : "今日暂无到期提醒";
+  const dateStamp = useMemo(() => {
+    const d = new Date(now);
+    const week = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()];
+    return `${d.getMonth() + 1}月${d.getDate()}日 · ${week}`;
+  }, [now]);
+  const statusKind = dueToday > 0 ? "due" : open.length > 0 ? "active" : "calm";
+  const statusText = dueToday > 0 ? `今日 ${dueToday} 项` : open.length > 0 ? `待办 ${open.length} 项` : "此刻清静";
 
   return (
     <div className="panel">
       <header className="header" data-tauri-drag-region>
         <div className="titles" data-tauri-drag-region>
-          <h1>Styky</h1>
-          <p className="tnum">{headline}</p>
+          <p className="date-stamp tnum">{dateStamp}</p>
+          <div className="brand-row">
+            <h1>Styky</h1>
+            <span className={`status-pill ${statusKind} tnum`}>
+              <span className="status-dot" aria-hidden />
+              {statusText}
+            </span>
+          </div>
         </div>
         <div className="actions">
           <button
-            className="icon-btn"
+            className="icon-btn primary-add"
             aria-label="添加提醒 (Ctrl+N)"
             title="添加提醒 (Ctrl+N)"
             onClick={() => useStore.getState().openDraft()}
@@ -333,15 +344,15 @@ export default function Panel() {
           {showEmpty && (
             <div className={`empty${done.length > 0 ? " compact" : ""}`}>
               <div className="empty-icon" aria-hidden>
-                <CheckCheck size={22} strokeWidth={1.75} />
+                <CheckCheck size={22} strokeWidth={1.65} />
               </div>
-              <p className="empty-title">暂无紧急待办</p>
+              <p className="empty-title">此刻清静</p>
               <p className="empty-hint">
                 按{" "}
                 {hotkey.map((k, i) => (
                   <span key={i}>{i > 0 && " "}<kbd>{k}</kbd></span>
                 ))}{" "}
-                快速添加
+                快速记录
               </p>
             </div>
           )}
@@ -355,10 +366,26 @@ export default function Panel() {
               </AnimatePresence>
             </ul>
           )}
+          {lead.length > 0 && plain.length > 0 && <div className="group-divider" aria-hidden />}
           {plain.length > 0 && <PlainGroup items={plain} />}
           <CompletedSection items={done} />
         </LayoutGroup>
       </main>
+      <footer className="panel-footer">
+        <button
+          type="button"
+          className="footer-add"
+          onClick={() => useStore.getState().openDraft()}
+        >
+          <Plus size={13} strokeWidth={2.2} />
+          <span>新建提醒</span>
+        </button>
+        <span className="footer-keys" aria-hidden>
+          {hotkey.map((k, i) => (
+            <kbd key={i}>{k}</kbd>
+          ))}
+        </span>
+      </footer>
       <SnoozeMenu />
       <Toast />
     </div>

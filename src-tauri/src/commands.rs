@@ -187,6 +187,11 @@ pub fn get_accent() -> String {
     theme::accent()
 }
 
+#[tauri::command]
+pub fn set_window_theme(app: AppHandle, dark: bool) {
+    window::sync_theme(&app, dark);
+}
+
 /// Async so the WinRT StartupTask query (packaged builds) never blocks the main thread, where sync commands run.
 #[tauri::command(async)]
 pub fn get_autostart(app: AppHandle) -> bool {

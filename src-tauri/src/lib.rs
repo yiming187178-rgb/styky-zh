@@ -59,6 +59,7 @@ pub fn run() {
         .plugin(core_state())
         .invoke_handler(tauri::generate_handler![
             commands::get_accent,
+            commands::set_window_theme,
             commands::get_autostart,
             commands::set_autostart,
             commands::autostart_blocked,
